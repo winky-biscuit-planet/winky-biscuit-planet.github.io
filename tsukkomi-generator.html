@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="5つの部品で偶然のツッコミを作る。">
+<title>ツッコミジェネレーター</title>
+<style>
+:root{color-scheme:light;background:#fff;color:#181818;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;--red:#b52330;--ink:#181818;--line:#ddd}
+*{box-sizing:border-box}body{margin:0;min-height:100svh}button,textarea{font:inherit}button{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #b52330;outline-offset:3px}button:active{transform:translateY(2px)}
+.app{width:min(100%,620px);margin:0 auto;padding: max(24px,env(safe-area-inset-top)) 22px max(32px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px}h1{font-size:1rem;font-weight:800;margin:0;letter-spacing:.02em}.count{font-size:.75rem;color:#606060;white-space:nowrap;font-variant-numeric:tabular-nums}
+.result{border:2.5px solid var(--ink);border-radius:18px;padding:26px 18px 10px;box-shadow:0 5px 0 var(--ink);margin-bottom:29px}
+.quote{font-size:clamp(1.65rem,6vw,2.25rem);line-height:1.5;font-weight:900;color:var(--red);overflow-wrap:anywhere;text-align:center;min-height:188px;display:flex;flex-direction:column;justify-content:center;letter-spacing:-.025em;word-break:normal;line-break:strict}
+.quote span{display:block}.controls{display:flex;gap:10px;margin-top:16px}.primary,.secondary{min-height:54px;border-radius:9px;font-weight:800;padding:10px 16px;font-size:1rem;border:2px solid var(--ink);white-space:nowrap}
+.primary{background:var(--ink);color:#fff;flex:1}.secondary{background:#fff;color:var(--ink)}.status{min-height:25px;text-align:center;font-size:.8rem;color:#666;margin-top:8px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px}h2{margin:0;font-size:.9rem;font-weight:800}.section-head span{font-size:.74rem;color:#666}
+.part{display:grid;grid-template-columns:54px minmax(0,1fr) 64px;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:55px;padding:7px 0}
+.label{font-size:.82rem;font-weight:700;color:#666}.word{font-size:1rem;font-weight:700;line-height:1.5;overflow-wrap:anywhere}.part button{background:#fff;border:1px solid #aaa;border-radius:6px;color:var(--ink);height:40px;font-size:.82rem;font-weight:700}.fixed-tag{justify-self:center;font-size:.77rem;color:#666}
+details{margin-top:25px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:14px 0}summary{font-size:.95rem;font-weight:800;cursor:pointer}details p{font-size:.88rem;line-height:1.65;color:#444;margin:16px 0}label.edit-field{display:block;margin:14px 0;font-size:.9rem;font-weight:700}textarea{display:block;margin-top:7px;resize:vertical;min-height:106px;width:100%;padding:9px;border:1px solid #aaa;border-radius:6px;font-size:16px;line-height:1.5;background:#fff;color:var(--ink)}.edit-controls{display:flex;flex-wrap:wrap;gap:8px}#edit-status{font-size:.83rem;min-height:24px;margin-top:9px}
+@media(max-width:350px){.app{padding-left:13px;padding-right:13px}.result{padding:20px 13px 8px}.quote{font-size:1.47rem}.part{grid-template-columns:43px minmax(0,1fr) 58px;gap:6px}.section-head span{font-size:.68rem}.count{font-size:.65rem}}
+@media(min-width:600px){.app{padding-top:45px}.result{padding:30px 28px 12px}.quote{min-height:200px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+
+.compact{padding:10px 11px;min-width:0}.favorite-button{color:var(--red)}.favorite-button[aria-pressed="true"]{border-color:var(--red);background:#fff3f3}.favorites{margin:0 0 23px;border:1px solid #c9c9c9;border-radius:10px;padding:12px 13px}.favorites summary{display:flex;align-items:center;gap:8px;list-style:none}.favorites summary::-webkit-details-marker{display:none}.favorites summary::before{content:"＋";font-weight:800;color:#777}.favorites[open] summary::before{content:"−"}.favorites summary span{font-size:.8rem;color:var(--red);font-variant-numeric:tabular-nums}.favorite-entry{padding:13px 0;border-bottom:1px solid var(--line);font-size:.97rem;font-weight:700;line-height:1.6;overflow-wrap:anywhere}.favorite-entry:last-child{border-bottom:0;padding-bottom:0}.favorite-actions{display:flex;justify-content:flex-end;gap:8px;margin:6px 0}.favorite-actions button{border:1px solid #aaa;background:#fff;color:var(--ink);padding:8px 13px;border-radius:6px;min-height:38px;font-size:.83rem;font-weight:700}.favorites .empty{margin:10px 0 0;font-size:.85rem;color:#666}.controls .primary{padding:10px 8px}.controls .secondary{font-size:.9rem}@media(max-width:350px){.controls{gap:6px}.controls .secondary{font-size:.82rem;padding:10px 8px}.controls .primary{font-size:.95rem;padding:10px 6px}}
+
+</style>
+</head>
+<body>
+<main class="app">
+<header><h1>ツッコミジェネレーター</h1><span id="count" class="count"></span></header>
+<section class="result" aria-label="できたツッコミ">
+  <div class="quote" id="quote" aria-live="polite"></div>
+  <div class="controls"><button id="reroll" class="primary" type="button">もう一回</button><button id="copy" class="secondary compact" type="button">コピー</button><button id="favorite" class="secondary compact favorite-button" type="button" aria-label="お気に入りに保存" aria-pressed="false">♡ 保存</button></div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+</section>
+<details id="favorites" class="favorites">
+  <summary>お気に入り <span id="favorite-count">0</span></summary>
+  <div id="favorite-list"></div>
+</details>
+<section class="parts" aria-label="5つの部品">
+  <div class="section-head"><h2>ことばの内訳</h2><span>ひとつずつ変更できます</span></div>
+  <div id="parts"></div>
+  <div class="part fixed"><span class="label">最後</span><span class="word">！</span><span class="fixed-tag">固定</span></div>
+</section>
+<details id="editor">
+  <summary>ことばを追加・編集</summary>
+  <p>1行につき1つ。自分の言葉で組み合わせを増やせます。</p>
+  <form id="word-form">
+    <div id="fields"></div>
+    <div class="edit-controls"><button type="submit" class="primary">保存する</button><button type="button" id="reset" class="secondary">初期語句に戻す</button></div>
+    <div id="edit-status" role="status"></div>
+  </form>
+</details>
+</main>
+<script type="module">
+const LABELS = ['程度','理由','結果','強調','関西弁'];
+const DEFAULTS = [
+  [
+    '少なくとも','さすがに','いくらなんでも','どう考えても','百歩譲っても','よくよく考えたら','冷静に見ても','もはや','明らかに','とんでもなく','あまりにも','めちゃくちゃ','だいぶ','普通に','よりによって','根本的に','かなり','異様に','全体的に','絶妙に'
+  ],
+  [
+    '当たり前ではないから','話が長すぎるから','誰も求めてないから','テンションの配分がおかしいから','発想が遠すぎるから','礼儀正しすぎるから','いきなり規模がでかいから','説明が真逆だから','おかんでも困るから','全員置いてきぼりだから','例えが伝わらなさすぎるから','声が小さすぎるから','声がでかすぎるから','一人だけ季節が違うから','仕上がりが中途半端だから','方向性がおかしいから','情報量が多すぎるから','タイミングが早すぎるから','その自信が謎すぎるから','ちょっとした事件になってるから','無駄に本格的だから','なんか急に昭和だから','気の使い方が独特すぎるから','話の主語が消えてるから','一周回って意味不明だから','妙に解像度が高いから','全体のバランスが悪いから','根拠が一個もないから','落ち着きがないから','比較対象がおかしいから','都合がよすぎるから','誰よりも楽しそうだから'
+  ],
+  [
+    '一回持ち帰る','国会で説明する','アゼルバイジャンに謝る','町内会で協議する','市役所に届け出る','気象庁が記者会見する','道の駅で売る','製造元に問い合わせる','新幹線を一本見送る','先におかんに聞く','百科事典を引く','反省文を原稿用紙に書く','一旦奈良に返す','段ボールに入れて寝かす','国連に報告する','タッパーを重要文化財にする','駅の放送で知らせる','魚拓を取る','信号機に相談する','電卓で殴り合う','ガイドブックに載せる','いっそ教科書にする','職員室で協議する','赤いペンで丸をつける','議事録を読み返す','天気予報で説明する','観光協会に確認する','謝罪会見を開く','もう一度小学校からやり直す','郵便局に持ち込む','非常口から帰る','まず冷蔵庫に入れる','謎の記念日を制定する','そのまま額縁に入れる','会議室を予約する','ノーベル賞に推薦する','町内放送で流す','駅前に銅像を建てる','世論調査を実施する','一回お茶を飲む'
+  ],
+  ['しかない','ほかない','べき','必要がある','って話','ってこと','レベル','勢い'],
+  ['やろ','やんか','やないか','やろが','やんけ','やん','やないの','やろて']
+];
+
+function cleanWords(text) {
+  return [...new Set(text.split(/\r?\n/).map(s=>s.trim().replace(/[!！]+$/u,'').trim()).filter(Boolean))];
+}
+function pick(pool, previous, rng=Math.random) {
+  const options=pool.length>1?pool.filter(s=>s!==previous):pool;
+  return options[Math.min(options.length-1,Math.floor(rng()*options.length))];
+}
+function makeParts(pools,previous=[],rng=Math.random) {
+  return pools.map((pool,i)=>pick(pool,previous[i],rng));
+}
+function phrase(parts) { return parts.join('')+'！'; }
+function combinations(pools) { return pools.reduce((p,a)=>p*a.length,1); }
+
+const $=s=>document.querySelector(s);
+const key='tsukkomi.words.v1';
+const load=()=>{try{const p=JSON.parse(localStorage.getItem(key));if(Array.isArray(p)&&p.length===5&&p.every(a=>Array.isArray(a)&&a.length&&a.every(x=>typeof x==='string'&&x.trim())))return p;}catch{}return DEFAULTS.map(x=>[...x]);};
+let pools=load(), parts=makeParts(pools), timer;
+const favKey='tsukkomi.favorites.v1';
+let favorites=[];
+try{const saved=JSON.parse(localStorage.getItem(favKey));if(Array.isArray(saved))favorites=[...new Set(saved.filter(x=>typeof x==='string'&&x.endsWith('！')))];}catch{}
+function saveFavorites(){try{localStorage.setItem(favKey,JSON.stringify(favorites));return true;}catch{return false;}}
+function showFavoriteState(){
+  const saved=favorites.includes(phrase(parts)), button=$('#favorite');
+  button.textContent=saved?'♥ 保存済':'♡ 保存';
+  button.setAttribute('aria-pressed',String(saved));button.setAttribute('aria-label',saved?'お気に入りから外す':'お気に入りに保存');
+}
+function renderFavorites(){
+  $('#favorite-count').textContent=String(favorites.length);
+  const area=$('#favorite-list');area.replaceChildren();
+  if(!favorites.length){const msg=document.createElement('p');msg.className='empty';msg.textContent='気に入ったツッコミはここに残ります。';area.append(msg);return;}
+  for(const text of favorites){
+    const entry=document.createElement('div');entry.className='favorite-entry';
+    const words=document.createElement('div');words.textContent=text;
+    const actions=document.createElement('div');actions.className='favorite-actions';
+    const copy=document.createElement('button');copy.type='button';copy.textContent='コピー';copy.setAttribute('aria-label','このお気に入りをコピー');copy.addEventListener('click',async()=>{if(await copyText(text)){copy.textContent='コピー済';setTimeout(()=>copy.textContent='コピー',1000);}else{const range=document.createRange();range.selectNodeContents(words);window.getSelection()?.removeAllRanges();window.getSelection()?.addRange(range);copy.textContent='選択済';}});
+    const remove=document.createElement('button');remove.type='button';remove.textContent='削除';remove.setAttribute('aria-label','このお気に入りを削除');remove.addEventListener('click',()=>{favorites=favorites.filter(x=>x!==text);const ok=saveFavorites();renderFavorites();showFavoriteState();if(!ok)notice('このページ内で削除しました');});
+    actions.append(copy,remove);entry.append(words,actions);area.append(entry);
+  }
+}
+
+function notice(text){$('#status').textContent=text;clearTimeout(timer);timer=setTimeout(()=>$('#status').textContent='',1800);}
+function render(){
+  $('#quote').textContent=phrase(parts);
+  $('#count').textContent=combinations(pools).toLocaleString('ja-JP')+'通り';
+  showFavoriteState();
+  const container=$('#parts');container.replaceChildren();
+  parts.forEach((word,i)=>{
+    const row=document.createElement('div');row.className='part';
+    const label=document.createElement('span'); label.className='label';label.textContent=LABELS[i];
+    const val=document.createElement('span');val.className='word';val.textContent=word;
+    const button=document.createElement('button');button.type='button';button.textContent='変える';button.setAttribute('aria-label',LABELS[i]+'を変える');button.disabled=pools[i].length===1;
+    button.addEventListener('click',()=>{parts[i]=pick(pools[i],parts[i]);render();$('#parts').children[i].querySelector('button').focus({preventScroll:true});});
+    row.append(label,val,button);container.append(row);
+  });
+}
+function populate(){
+  const el=$('#fields');el.replaceChildren();
+  pools.forEach((pool,i)=>{const label=document.createElement('label');label.className='edit-field';label.textContent=LABELS[i]+'（'+pool.length+'語）';
+    const area=document.createElement('textarea');area.rows=5;area.name='pool'+i;area.value=pool.join('\n');label.append(area);el.append(label);});
+}
+$('#reroll').addEventListener('click',()=>{parts=makeParts(pools,parts);render();});
+async function copyText(text){
+  try {if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return true;}}catch{}
+  const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();return ok;
+}
+$('#copy').addEventListener('click',async()=>{if(await copyText(phrase(parts)))notice('コピーしました');else{const range=document.createRange();range.selectNodeContents($('#quote'));window.getSelection()?.removeAllRanges();window.getSelection()?.addRange(range);notice('文章を選択しました。コピーしてください');}});
+$('#favorite').addEventListener('click',()=>{
+  const text=phrase(parts),already=favorites.includes(text);
+  favorites=already?favorites.filter(x=>x!==text):[text,...favorites];
+  const ok=saveFavorites();renderFavorites();showFavoriteState();notice(already?'お気に入りから外しました':ok?'お気に入りに保存しました':'このページ内で保存しました');
+});
+$('#word-form').addEventListener('submit',e=>{e.preventDefault();
+  const next=[...$('#fields').querySelectorAll('textarea')].map(a=>cleanWords(a.value));
+  if(next.some(a=>!a.length)){const i=next.findIndex(a=>!a.length);$('#edit-status').textContent=LABELS[i]+'を1つ以上入力してください。';return;}
+  pools=next;let stored=true;try{localStorage.setItem(key,JSON.stringify(pools));}catch{stored=false;}parts=makeParts(pools,parts);render();populate();$('#edit-status').textContent=stored?'保存しました。':'このページ内で反映しました。';$('#editor').open=false;notice('ことばを更新しました');
+});
+$('#reset').addEventListener('click',()=>{if(!confirm('追加・編集した語句を消して初期の語句に戻しますか？'))return;pools=DEFAULTS.map(a=>[...a]);try{localStorage.removeItem(key)}catch{}parts=makeParts(pools);populate();render();$('#edit-status').textContent='初期語句に戻しました。';});
+populate();render();renderFavorites();
+
+</script>
+</body></html>
