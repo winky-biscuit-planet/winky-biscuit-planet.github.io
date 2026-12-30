@@ -28,35 +28,76 @@ details{margin-top:25px;border-top:2px solid var(--ink);border-bottom:2px solid 
 /* Keep four controls comfortable on phones. */
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.controls button{min-height:48px;white-space:nowrap}.controls .secondary{padding:10px 8px}.favorite-actions{flex-wrap:wrap}
 @media(min-width:560px){.controls{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+/* Quiet generation surface. Configuration is disclosed only on request. */
+[hidden]{display:none!important}
+.app{padding-top:max(26px,env(safe-area-inset-top));width:min(100%,560px)}
+header{justify-content:center;margin-bottom:12px}
+h1{font-size:.9rem;font-weight:700;letter-spacing:.035em;color:#333}
+.result{border:0;box-shadow:none;border-radius:0;padding:12px 0 0;margin-bottom:0}
+.quote{min-height:clamp(215px,37vh,330px);padding:16px 5px;font-size:clamp(1.8rem,7.1vw,2.4rem);line-height:1.48}
+.controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;margin-top:12px}
+.controls .primary{grid-column:1/-1;border-radius:12px;min-height:58px;font-size:1.12rem;margin-bottom:6px}
+.controls .secondary{min-height:46px;border:0;border-radius:8px;background:#fff;font-weight:650;font-size:.9rem;padding:8px 2px}
+.controls .secondary:hover,.settings-toggle:hover{background:#f5f5f5}
+.controls .favorite-button[aria-pressed="true"]{background:#fff3f3}
+.status{margin-top:2px;min-height:22px;font-size:.8rem}
+.utility-row{border-top:1px solid #e6e6e6;display:flex;align-items:flex-start;gap:10px;margin-top:4px}
+.favorites{flex:1;min-width:0;margin:0;padding:0;border:0;border-radius:0}
+.favorites summary{min-height:48px;font-weight:650;font-size:.9rem}
+.favorites summary::before{content:"";width:7px;height:7px;border-right:1.6px solid #777;border-bottom:1.6px solid #777;transform:rotate(-45deg);margin:0 4px 0 3px}
+.favorites[open] summary::before{content:"";transform:rotate(45deg)}
+.settings-toggle{width:48px;height:48px;display:grid;place-items:center;flex-shrink:0;border:0;background:white;color:#333;border-radius:9px;padding:0}
+.settings-toggle[aria-expanded=true]{color:var(--red);background:#fff3f3}
+#settings-panel{border-top:1px solid #e6e6e6;padding:20px 0 0;margin-top:8px}
+.settings-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.settings-head h2{font-size:1rem}
+.advanced{border:1px solid #ddd;border-radius:8px;padding:12px;margin:0 0 24px}
+.advanced summary{font-size:.9rem}
+.advanced .parts{margin-top:16px}
+#editor>p{font-size:.88rem;line-height:1.65;color:#444}
+#editor h2{font-size:.95rem}
+#edit-status{min-height:1.5em}
+@media(max-width:350px){.app{padding-left:16px;padding-right:16px}.quote{font-size:1.62rem}.controls .secondary{font-size:.84rem}}
 
 </style>
 </head>
 <body>
 <main class="app">
-<header><h1>ツッコミジェネレーター</h1><span id="count" class="count"></span></header>
+<header><h1>ツッコミジェネレーター</h1></header>
 <section class="result" aria-label="できたツッコミ">
   <div class="quote" id="quote" aria-live="polite"></div>
   <div class="controls"><button id="reroll" class="primary" type="button">もう一回</button><button id="copy" class="secondary compact" type="button">コピー</button><button id="image" class="secondary compact" type="button">画像保存</button><button id="favorite" class="secondary compact favorite-button" type="button" aria-label="お気に入りに保存" aria-pressed="false">♡ 保存</button></div>
   <div class="status" id="status" role="status" aria-live="polite"></div>
 </section>
+<div class="utility-row">
 <details id="favorites" class="favorites">
   <summary>お気に入り <span id="favorite-count">0</span></summary>
   <div id="favorite-list"></div>
 </details>
+<button id="settings-toggle" class="settings-toggle" type="button" aria-label="設定" aria-expanded="false" aria-controls="settings-panel">
+  <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2h3.8l.5 2.6a8 8 0 0 1 1.8.9l2.4-.9 2 3.3-2 1.7a8 8 0 0 1 0 2.1l2 1.7-2 3.4-2.4-.9a8 8 0 0 1-1.8 1l-.5 2.6h-3.8l-.5-2.6a8 8 0 0 1-1.8-1l-2.4.9-2-3.4 2-1.7a8 8 0 0 1 0-2.1l-2-1.7 2-3.3 2.4.9a8 8 0 0 1 1.8-.9z" transform="translate(0 1)"/><circle cx="12" cy="11.9" r="3"/></svg>
+</button>
+</div>
+<section id="settings-panel" hidden aria-label="設定">
+  <div class="settings-head"><h2>ことばの設定</h2><span id="count" class="count"></span></div>
+<details class="advanced">
+  <summary>個別に引き直す</summary>
 <section class="parts" aria-label="5つの部品">
   <div class="section-head"><h2>ことばの内訳</h2><span>ひとつずつ変更できます</span></div>
   <div id="parts"></div>
   <div class="part fixed"><span class="label">最後</span><span class="word">！</span><span class="fixed-tag">固定</span></div>
 </section>
-<details id="editor">
-  <summary>ことばを追加・編集</summary>
+</details>
+<section id="editor">
+  <h2>ことばを追加・編集</h2>
   <p>1行につき1つ。自分の言葉で組み合わせを増やせます。</p>
   <form id="word-form">
     <div id="fields"></div>
     <div class="edit-controls"><button type="submit" class="primary">保存する</button><button type="button" id="reset" class="secondary">初期語句に戻す</button></div>
     <div id="edit-status" role="status"></div>
   </form>
-</details>
+</section>
+</section>
 </main>
 <script type="module">
 const LABELS = ['程度','理由','結果','強調','関西弁'];
@@ -115,6 +156,11 @@ function renderFavorites(){
   }
 }
 
+function setSettings(open){
+  $('#settings-panel').hidden=!open;
+  $('#settings-toggle').setAttribute('aria-expanded',String(open));
+}
+$('#settings-toggle').addEventListener('click',()=>setSettings($('#settings-panel').hidden));
 function notice(text){$('#status').textContent=text;clearTimeout(timer);timer=setTimeout(()=>$('#status').textContent='',1800);}
 function render(){
   $('#quote').textContent=phrase(parts);
@@ -177,7 +223,7 @@ async function saveImage(text,button){
     if(typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]})){
       try{await navigator.share({files:[file]});return;}catch(error){if(error.name==='AbortError')return;}
     }
-    const a=document.createElement('a');a.href=data;a.download=file.name;document.body.append(a);a.click();a.remove();feedback('画像を保存しました');
+    const a=document.createElement('a');a.href=data;a.download=file.name;document.body.append(a);a.click();a.remove();feedback('ダウンロードを開始しました');
   }catch{feedback('画像を保存できませんでした');}
 }
 $('#image').addEventListener('click',()=>saveImage(phrase(parts),$('#image')));
@@ -189,7 +235,7 @@ $('#favorite').addEventListener('click',()=>{
 $('#word-form').addEventListener('submit',e=>{e.preventDefault();
   const next=[...$('#fields').querySelectorAll('textarea')].map(a=>cleanWords(a.value));
   if(next.some(a=>!a.length)){const i=next.findIndex(a=>!a.length);$('#edit-status').textContent=LABELS[i]+'を1つ以上入力してください。';return;}
-  pools=next;let stored=true;try{localStorage.setItem(key,JSON.stringify(pools));}catch{stored=false;}parts=makeParts(pools,parts);render();populate();$('#edit-status').textContent=stored?'保存しました。':'このページ内で反映しました。';$('#editor').open=false;notice('ことばを更新しました');
+  pools=next;let stored=true;try{localStorage.setItem(key,JSON.stringify(pools));}catch{stored=false;}parts=makeParts(pools,parts);render();populate();$('#edit-status').textContent=stored?'保存しました。':'このページ内で反映しました。';setSettings(false);$('#settings-toggle').focus({preventScroll:true});notice('ことばを更新しました');
 });
 $('#reset').addEventListener('click',()=>{if(!confirm('追加・編集した語句を消して初期の語句に戻しますか？'))return;pools=DEFAULTS.map(a=>[...a]);try{localStorage.removeItem(key)}catch{}parts=makeParts(pools);populate();render();$('#edit-status').textContent='初期語句に戻しました。';});
 populate();render();renderFavorites();
