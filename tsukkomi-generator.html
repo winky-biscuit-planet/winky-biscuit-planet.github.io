@@ -25,6 +25,10 @@ details{margin-top:25px;border-top:2px solid var(--ink);border-bottom:2px solid 
 
 .compact{padding:10px 11px;min-width:0}.favorite-button{color:var(--red)}.favorite-button[aria-pressed="true"]{border-color:var(--red);background:#fff3f3}.favorites{margin:0 0 23px;border:1px solid #c9c9c9;border-radius:10px;padding:12px 13px}.favorites summary{display:flex;align-items:center;gap:8px;list-style:none}.favorites summary::-webkit-details-marker{display:none}.favorites summary::before{content:"＋";font-weight:800;color:#777}.favorites[open] summary::before{content:"−"}.favorites summary span{font-size:.8rem;color:var(--red);font-variant-numeric:tabular-nums}.favorite-entry{padding:13px 0;border-bottom:1px solid var(--line);font-size:.97rem;font-weight:700;line-height:1.6;overflow-wrap:anywhere}.favorite-entry:last-child{border-bottom:0;padding-bottom:0}.favorite-actions{display:flex;justify-content:flex-end;gap:8px;margin:6px 0}.favorite-actions button{border:1px solid #aaa;background:#fff;color:var(--ink);padding:8px 13px;border-radius:6px;min-height:38px;font-size:.83rem;font-weight:700}.favorites .empty{margin:10px 0 0;font-size:.85rem;color:#666}.controls .primary{padding:10px 8px}.controls .secondary{font-size:.9rem}@media(max-width:350px){.controls{gap:6px}.controls .secondary{font-size:.82rem;padding:10px 8px}.controls .primary{font-size:.95rem;padding:10px 6px}}
 
+/* Keep four controls comfortable on phones. */
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.controls button{min-height:48px;white-space:nowrap}.controls .secondary{padding:10px 8px}.favorite-actions{flex-wrap:wrap}
+@media(min-width:560px){.controls{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -32,7 +36,7 @@ details{margin-top:25px;border-top:2px solid var(--ink);border-bottom:2px solid 
 <header><h1>ツッコミジェネレーター</h1><span id="count" class="count"></span></header>
 <section class="result" aria-label="できたツッコミ">
   <div class="quote" id="quote" aria-live="polite"></div>
-  <div class="controls"><button id="reroll" class="primary" type="button">もう一回</button><button id="copy" class="secondary compact" type="button">コピー</button><button id="favorite" class="secondary compact favorite-button" type="button" aria-label="お気に入りに保存" aria-pressed="false">♡ 保存</button></div>
+  <div class="controls"><button id="reroll" class="primary" type="button">もう一回</button><button id="copy" class="secondary compact" type="button">コピー</button><button id="image" class="secondary compact" type="button">画像保存</button><button id="favorite" class="secondary compact favorite-button" type="button" aria-label="お気に入りに保存" aria-pressed="false">♡ 保存</button></div>
   <div class="status" id="status" role="status" aria-live="polite"></div>
 </section>
 <details id="favorites" class="favorites">
@@ -105,8 +109,9 @@ function renderFavorites(){
     const words=document.createElement('div');words.textContent=text;
     const actions=document.createElement('div');actions.className='favorite-actions';
     const copy=document.createElement('button');copy.type='button';copy.textContent='コピー';copy.setAttribute('aria-label','このお気に入りをコピー');copy.addEventListener('click',async()=>{if(await copyText(text)){copy.textContent='コピー済';setTimeout(()=>copy.textContent='コピー',1000);}else{const range=document.createRange();range.selectNodeContents(words);window.getSelection()?.removeAllRanges();window.getSelection()?.addRange(range);copy.textContent='選択済';}});
+    const image=document.createElement('button');image.type='button';image.textContent='画像保存';image.setAttribute('aria-label','このお気に入りを画像保存');image.addEventListener('click',()=>saveImage(text,image));
     const remove=document.createElement('button');remove.type='button';remove.textContent='削除';remove.setAttribute('aria-label','このお気に入りを削除');remove.addEventListener('click',()=>{favorites=favorites.filter(x=>x!==text);const ok=saveFavorites();renderFavorites();showFavoriteState();if(!ok)notice('このページ内で削除しました');});
-    actions.append(copy,remove);entry.append(words,actions);area.append(entry);
+    actions.append(copy,image,remove);entry.append(words,actions);area.append(entry);
   }
 }
 
@@ -136,6 +141,46 @@ async function copyText(text){
   const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();return ok;
 }
 $('#copy').addEventListener('click',async()=>{if(await copyText(phrase(parts)))notice('コピーしました');else{const range=document.createRange();range.selectNodeContents($('#quote'));window.getSelection()?.removeAllRanges();window.getSelection()?.addRange(range);notice('文章を選択しました。コピーしてください');}});
+// Synchronous canvas creation keeps the iOS share sheet inside the tap's user activation.
+function imageData(text){
+  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1080;
+  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('canvas unavailable');
+  const font='-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif';
+  const chars=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(text)].map(x=>x.segment):Array.from(text);
+  let size=112,lines=[],step;
+  function wrap(){
+    ctx.font='900 '+size+'px '+font;const result=[];let line='';
+    for(const ch of chars){
+      if(line&&ctx.measureText(line+ch).width>870){
+        if(/^[、。！？）」』】]$/u.test(ch)&&Array.from(line).length>1){const a=Array.from(line);const last=a.pop();result.push(a.join(''));line=last+ch;}
+        else{result.push(line);line=ch;}
+      }else line+=ch;
+    }
+    if(line)result.push(line);return result;
+  }
+  do{lines=wrap();step=size*1.43;if(lines.length*step<=870||size<=36)break;size-=4;}while(true);
+  canvas.height=Math.max(1080,Math.ceil(lines.length*step+210));
+  ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#b52330';ctx.font='900 '+size+'px '+font;ctx.textAlign='center';ctx.textBaseline='middle';
+  const top=canvas.height/2-(lines.length-1)*step/2;
+  lines.forEach((line,i)=>ctx.fillText(line,canvas.width/2,top+i*step,880));
+  return canvas.toDataURL('image/png');
+}
+async function saveImage(text,button){
+  function feedback(message){
+    if(button.id==='image'){notice(message);return;}
+    button.textContent=message;setTimeout(()=>button.textContent='画像保存',1800);
+  }
+  try{
+    const data=imageData(text),bytes=Uint8Array.from(atob(data.split(',')[1]),x=>x.charCodeAt(0));
+    const file=new File([bytes],'tsukkomi.png',{type:'image/png'});
+    if(typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file]});return;}catch(error){if(error.name==='AbortError')return;}
+    }
+    const a=document.createElement('a');a.href=data;a.download=file.name;document.body.append(a);a.click();a.remove();feedback('画像を保存しました');
+  }catch{feedback('画像を保存できませんでした');}
+}
+$('#image').addEventListener('click',()=>saveImage(phrase(parts),$('#image')));
 $('#favorite').addEventListener('click',()=>{
   const text=phrase(parts),already=favorites.includes(text);
   favorites=already?favorites.filter(x=>x!==text):[text,...favorites];
