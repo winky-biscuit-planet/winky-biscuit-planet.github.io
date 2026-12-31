@@ -1,5 +1,28 @@
 <!doctype html><html lang="ja"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>コピペマッチ</title><style>*{box-sizing:border-box} :root{color-scheme:light;--ink:#151515;--muted:#6c6c6c;--rule:#d6d6d6;--accent:#a51f30;--select:#145e91;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}body{margin:0;background:#fff;min-height:100dvh}button,select{font:inherit;color:inherit;touch-action:manipulation}button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default;opacity:.35}button:focus-visible,select:focus-visible{outline:3px solid var(--select);outline-offset:3px}.game{max-width:500px;margin:0 auto;padding: max(18px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom));}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}.top h1{font-size:23px;letter-spacing:.01em;margin:0;font-weight:780}.icon{height:36px;width:36px;border:1px solid var(--rule);border-radius:50%;font-size:20px;font-weight:600}.stagebar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;border-block:1px solid var(--rule);margin-bottom:21px}.step{height:45px;font-size:30px;font-weight:300;line-height:1}.selectwrap{position:relative}.selectwrap:after{content:"";position:absolute;right:14px;top:46%;width:7px;height:7px;border-right:1.6px solid;border-bottom:1.6px solid;transform:rotate(45deg);pointer-events:none}select{height:45px;width:100%;border:none;background:#fff;appearance:none;text-align:center;padding:0 28px;font-weight:650;font-size:15px}.overview{display:grid;grid-template-columns:1fr 1fr .86fr;gap:12px;align-items:start;margin-bottom:23px}.label{font-size:12px;color:var(--muted);font-weight:600;display:block;margin-bottom:9px;letter-spacing:.04em}.mini-grid{--mini-cell:19px;display:grid;grid-template-columns:repeat(var(--cols),var(--mini-cell));width:max-content;border-top:1px solid #b3b3b3;border-left:1px solid #b3b3b3}.mini-grid i{width:var(--mini-cell);height:var(--mini-cell);display:block;border-right:1px solid #b3b3b3;border-bottom:1px solid #b3b3b3}.mini-grid i.black{background:#181818}.clip-placeholder{color:var(--muted);font-size:13px;padding-top:5px;min-height:59px}.score{text-align:right;display:flex;flex-direction:column;align-items:flex-end}.score strong{font-variant-numeric:tabular-nums;line-height:1;font-size:36px;letter-spacing:-.06em}.score #goal,.score #best{color:var(--muted);font-size:12px;white-space:nowrap;margin-top:5px}.playing{display:flex;flex-direction:column}.phase{color:var(--select);font-size:14px;font-weight:700;text-align:center;margin-bottom:12px}.phase.paste{color:var(--accent)}.board{--cols:4;--rows:3;display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);aspect-ratio:var(--cols)/var(--rows);width:min(100%,330px);align-self:center;gap:0;border:1.5px solid #a0a0a0;touch-action:none;user-select:none;position:relative}.cell{border-right:1px solid #c4c4c4;border-bottom:1px solid #c4c4c4;background:#fff;padding:0;position:relative;touch-action:none;min-width:0;min-height:0}.cell.last-col{border-right:0}.cell.last-row{border-bottom:0}.cell.black{background:#171717}.cell.selected:after,.cell.dest:after{content:"";position:absolute;inset:0;background:rgba(20,94,145,.27);pointer-events:none}.cell.dest:after{background:rgba(165,31,48,.24)}.cell.dest.preview-black{background:#3a2428}.cell.dest.preview-white{background:#f7eeef}.selection,.destination{position:absolute;pointer-events:none;z-index:2;border:3px solid var(--select);box-shadow:0 0 0 1px #fff inset}.destination{border:3px solid var(--accent)}.instruction{font-size:14px;color:var(--muted);text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 0}.control-line{display:grid;grid-template-columns:1fr 1.65fr;gap:10px;margin-top:6px}.primary,.secondary{min-height:47px;border:1px solid var(--rule);border-radius:5px;padding:10px 13px;font-weight:650;font-size:15px}.primary{background:var(--ink);border-color:var(--ink);color:#fff}.primary:not(:disabled):active{background:#444}.secondary:not(:disabled):active{background:#f0f0f0}.subcontrols{display:flex;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap}.subcontrols button{font-size:13px;border:0;padding:8px 6px;min-height:42px;color:#484848}.spacer{flex:1}.foot{display:flex;justify-content:space-between;border-top:1px solid var(--rule);margin-top:14px;padding-top:12px;font-size:12px;color:#878787}dialog{width:min(90%,420px);padding:25px 23px 20px;border:1px solid #ddd;background:#fff;color:#151515;border-radius:10px;box-shadow:0 12px 60px #0002}dialog::backdrop{background:#0005}dialog h2{font-size:22px;margin:0 0 12px}dialog ol{padding-left:1.5rem;font-size:15px;line-height:1.8}dialog p{font-size:15px;line-height:1.65}.wincontent{text-align:center}.check{font-size:42px;color:var(--accent);font-weight:500}.dialog-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 12px}.plain{font-size:13px;color:var(--muted);min-height:40px}.flash{animation:flash .22s ease-out}@keyframes flash{from{box-shadow:inset 0 0 0 3px #a51f30}to{box-shadow:inset 0 0 0 0 #a51f3000}}@media(max-width:375px){.game{padding-inline:14px}.overview{gap:7px}.mini-grid{--mini-cell:17px}.top{margin-bottom:12px}.stagebar{margin-bottom:15px}.overview{margin-bottom:15px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media(min-width:700px){.game{padding-top:35px}.board{width:340px}}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="only light"><meta name="theme-color" content="#ffffff"><title>コピペマッチ</title><style>*{box-sizing:border-box} :root{color-scheme:only light;--ink:#151515;--muted:#6c6c6c;--rule:#d6d6d6;--accent:#a51f30;--select:#145e91;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}body{margin:0;background:#fff;min-height:100dvh}button,select{font:inherit;color:inherit;touch-action:manipulation}button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default;opacity:.35}button:focus-visible,select:focus-visible{outline:3px solid var(--select);outline-offset:3px}.game{max-width:500px;margin:0 auto;padding: max(18px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom));}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}.top h1{font-size:23px;letter-spacing:.01em;margin:0;font-weight:780}.icon{height:36px;width:36px;border:1px solid var(--rule);border-radius:50%;font-size:20px;font-weight:600}.stagebar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;border-block:1px solid var(--rule);margin-bottom:21px}.step{height:45px;font-size:30px;font-weight:300;line-height:1}.selectwrap{position:relative}.selectwrap:after{content:"";position:absolute;right:14px;top:46%;width:7px;height:7px;border-right:1.6px solid;border-bottom:1.6px solid;transform:rotate(45deg);pointer-events:none}select{height:45px;width:100%;border:none;background:#fff;appearance:none;text-align:center;padding:0 28px;font-weight:650;font-size:15px}.overview{display:grid;grid-template-columns:1fr 1fr .86fr;gap:12px;align-items:start;margin-bottom:23px}.label{font-size:12px;color:var(--muted);font-weight:600;display:block;margin-bottom:9px;letter-spacing:.04em}.mini-grid{--mini-cell:19px;display:grid;grid-template-columns:repeat(var(--cols),var(--mini-cell));width:max-content;border-top:1px solid #b3b3b3;border-left:1px solid #b3b3b3}.mini-grid i{width:var(--mini-cell);height:var(--mini-cell);display:block;border-right:1px solid #b3b3b3;border-bottom:1px solid #b3b3b3}.mini-grid i.black{background:#181818}.clip-placeholder{color:var(--muted);font-size:13px;padding-top:5px;min-height:59px}.score{text-align:right;display:flex;flex-direction:column;align-items:flex-end}.score strong{font-variant-numeric:tabular-nums;line-height:1;font-size:36px;letter-spacing:-.06em}.score #goal,.score #best{color:var(--muted);font-size:12px;white-space:nowrap;margin-top:5px}.playing{display:flex;flex-direction:column}.phase{color:var(--select);font-size:14px;font-weight:700;text-align:center;margin-bottom:12px}.phase.paste{color:var(--accent)}.board{--cols:4;--rows:3;display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);aspect-ratio:var(--cols)/var(--rows);width:min(100%,330px);align-self:center;gap:0;border:1.5px solid #a0a0a0;touch-action:none;user-select:none;position:relative}.cell{border-right:1px solid #c4c4c4;border-bottom:1px solid #c4c4c4;background:#fff;padding:0;position:relative;touch-action:none;min-width:0;min-height:0}.cell.last-col{border-right:0}.cell.last-row{border-bottom:0}.cell.black{background:#171717}.cell.selected:after,.cell.dest:after{content:"";position:absolute;inset:0;background:rgba(20,94,145,.27);pointer-events:none}.cell.dest:after{background:rgba(165,31,48,.24)}.cell.dest.preview-black{background:#3a2428}.cell.dest.preview-white{background:#f7eeef}.selection,.destination{position:absolute;pointer-events:none;z-index:2;border:3px solid var(--select);box-shadow:0 0 0 1px #fff inset}.destination{border:3px solid var(--accent)}.instruction{font-size:14px;color:var(--muted);text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 0}.control-line{display:grid;grid-template-columns:1fr 1.65fr;gap:10px;margin-top:6px}.primary,.secondary{min-height:47px;border:1px solid var(--rule);border-radius:5px;padding:10px 13px;font-weight:650;font-size:15px}.primary{background:var(--ink);border-color:var(--ink);color:#fff}.primary:not(:disabled):active{background:#444}.secondary:not(:disabled):active{background:#f0f0f0}.subcontrols{display:flex;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap}.subcontrols button{font-size:13px;border:0;padding:8px 6px;min-height:42px;color:#484848}.spacer{flex:1}.foot{display:flex;justify-content:space-between;border-top:1px solid var(--rule);margin-top:14px;padding-top:12px;font-size:12px;color:#878787}dialog{width:min(90%,420px);padding:25px 23px 20px;border:1px solid #ddd;background:#fff;color:#151515;border-radius:10px;box-shadow:0 12px 60px #0002}dialog::backdrop{background:#0005}dialog h2{font-size:22px;margin:0 0 12px}dialog ol{padding-left:1.5rem;font-size:15px;line-height:1.8}dialog p{font-size:15px;line-height:1.65}.wincontent{text-align:center}.check{font-size:42px;color:var(--accent);font-weight:500}.dialog-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 12px}.plain{font-size:13px;color:var(--muted);min-height:40px}.flash{animation:flash .22s ease-out}@keyframes flash{from{box-shadow:inset 0 0 0 3px #a51f30}to{box-shadow:inset 0 0 0 0 #a51f3000}}@media(max-width:375px){.game{padding-inline:14px}.overview{gap:7px}.mini-grid{--mini-cell:17px}.top{margin-bottom:12px}.stagebar{margin-bottom:15px}.overview{margin-bottom:15px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media(min-width:700px){.game{padding-top:35px}.board{width:340px}}
+
+/* Fixed black and white puzzle cells even when a browser applies a dark appearance. */
+.game{padding-inline:16px}
+.top{margin-bottom:13px}
+.stagebar{margin-bottom:15px}
+.overview{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-bottom:14px}
+.label{margin-bottom:6px;color:#454545}
+.mini-grid{--mini-cell:clamp(21px,6.6vw,29px);background:#fff;border:1px solid #777;gap:0;forced-color-adjust:none}
+.mini-grid i{position:relative;border-right:1px solid #858585;border-bottom:1px solid #858585;background:#fff;overflow:hidden}
+.mini-grid i.last-col{border-right:0}
+.mini-grid i.last-row{border-bottom:0}
+.mini-grid i.black{background:#111}
+.tile{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none;user-select:none;forced-color-adjust:none}
+.board{border:2px solid #777;forced-color-adjust:none;background:#fff;width:min(100%,330px);max-width:100%}
+.cell{border-color:#858585;forced-color-adjust:none;overflow:hidden}
+.cell.selected:after,.cell.dest:after{z-index:1}
+.cell.dest.preview-black,.cell.dest.preview-white{background:transparent}
+.phase{margin-bottom:8px}
+.instruction{min-height:36px;padding:6px 0}
+.subcontrols{margin-top:5px}
+.foot{margin-top:8px;padding-top:9px}
+@media(max-width:375px){.game{padding-inline:12px}.overview{gap:7px}.mini-grid{--mini-cell:clamp(20px,6.3vw,26px)}}
+@media(min-width:700px){.board{width:340px}}
 </style>
 </head><body>
 <main class="game">
@@ -48,505 +71,16 @@ function solve(w,h,initial,allowWhite=true){
   return {dist,path};
 }
 
-const puzzles=[
-  {
-    "title": "となりへ",
-    "w": 3,
-    "h": 3,
-    "initial": [
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "target": [
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "minimum": 1,
-    "solution": [
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 1
-      }
-    ]
-  },
-  {
-    "title": "ひとまとめ",
-    "w": 3,
-    "h": 3,
-    "initial": [
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "target": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0
-    ],
-    "minimum": 3,
-    "solution": [
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 1
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 2
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 3,
-          "h": 1
-        },
-        "a": 3
-      }
-    ]
-  },
-  {
-    "title": "白もコピー",
-    "w": 3,
-    "h": 3,
-    "initial": [
-      1,
-      1,
-      0,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0
-    ],
-    "target": [
-      1,
-      1,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0
-    ],
-    "minimum": 1,
-    "solution": [
-      {
-        "box": {
-          "x": 2,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 5
-      }
-    ]
-  },
-  {
-    "title": "階段",
-    "w": 3,
-    "h": 3,
-    "initial": [
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "target": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      0,
-      1,
-      0,
-      0
-    ],
-    "minimum": 4,
-    "solution": [
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 1
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 2
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 3
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 2,
-          "h": 2
-        },
-        "a": 3
-      }
-    ]
-  },
-  {
-    "title": "前の例題",
-    "w": 4,
-    "h": 3,
-    "initial": [
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "target": [
-      1,
-      1,
-      1,
-      1,
-      0,
-      1,
-      0,
-      0,
-      1,
-      0,
-      1,
-      1
-    ],
-    "minimum": 4,
-    "solution": [
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 1
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 2,
-          "h": 1
-        },
-        "a": 2
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 4,
-          "h": 1
-        },
-        "a": 8
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 2
-        },
-        "a": 5
-      }
-    ]
-  },
-  {
-    "title": "窓",
-    "w": 4,
-    "h": 3,
-    "initial": [
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "target": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      0,
-      0,
-      1,
-      1,
-      1,
-      1,
-      1
-    ],
-    "minimum": 5,
-    "solution": [
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 1
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 2
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 4
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 3,
-          "h": 1
-        },
-        "a": 8
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 3
-        },
-        "a": 3
-      }
-    ]
-  },
-  {
-    "title": "市松",
-    "w": 4,
-    "h": 3,
-    "initial": [
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "target": [
-      1,
-      0,
-      1,
-      0,
-      0,
-      1,
-      0,
-      1,
-      1,
-      0,
-      1,
-      0
-    ],
-    "minimum": 3,
-    "solution": [
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 2
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 3,
-          "h": 1
-        },
-        "a": 5
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 3,
-          "h": 1
-        },
-        "a": 8
-      }
-    ]
-  },
-  {
-    "title": "かくれた手",
-    "w": 4,
-    "h": 3,
-    "initial": [
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "target": [
-      1,
-      1,
-      0,
-      1,
-      1,
-      0,
-      1,
-      1,
-      0,
-      1,
-      1,
-      0
-    ],
-    "minimum": 4,
-    "solution": [
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 1
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        },
-        "a": 3
-      },
-      {
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": 2,
-          "h": 1
-        },
-        "a": 6
-      },
-      {
-        "box": {
-          "x": 1,
-          "y": 0,
-          "w": 3,
-          "h": 2
-        },
-        "a": 4
-      }
-    ]
-  }
-];
+const puzzles=[{"w":3,"h":3,"initial":[1,0,0,0,0,0,0,0,0],"target":[1,1,0,0,0,0,0,0,0],"minimum":1,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1}]},{"w":3,"h":3,"initial":[1,0,0,0,0,0,0,0,0],"target":[1,1,1,1,1,1,0,0,0],"minimum":3,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":2},{"box":{"x":0,"y":0,"w":3,"h":1},"a":3}]},{"w":3,"h":3,"initial":[1,1,0,1,1,1,0,0,0],"target":[1,1,0,1,1,0,0,0,0],"minimum":1,"solution":[{"box":{"x":2,"y":0,"w":1,"h":1},"a":5}]},{"w":3,"h":3,"initial":[1,0,0,0,0,0,0,0,0],"target":[1,1,1,1,1,0,1,0,0],"minimum":4,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":2},{"box":{"x":0,"y":0,"w":1,"h":1},"a":3},{"box":{"x":0,"y":0,"w":2,"h":2},"a":3}]},{"w":4,"h":3,"initial":[1,0,0,0,0,0,0,0,0,0,0,0],"target":[1,1,1,1,0,1,0,0,1,0,1,1],"minimum":4,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":2,"h":1},"a":2},{"box":{"x":0,"y":0,"w":4,"h":1},"a":8},{"box":{"x":0,"y":0,"w":1,"h":2},"a":5}]},{"w":4,"h":3,"initial":[1,0,0,0,0,0,0,0,0,0,0,0],"target":[1,1,1,1,1,0,0,1,1,1,1,1],"minimum":5,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":2},{"box":{"x":0,"y":0,"w":1,"h":1},"a":4},{"box":{"x":0,"y":0,"w":3,"h":1},"a":8},{"box":{"x":0,"y":0,"w":1,"h":3},"a":3}]},{"w":4,"h":3,"initial":[1,0,0,0,0,0,0,0,0,0,0,0],"target":[1,0,1,0,0,1,0,1,1,0,1,0],"minimum":3,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":2},{"box":{"x":0,"y":0,"w":3,"h":1},"a":5},{"box":{"x":0,"y":0,"w":3,"h":1},"a":8}]},{"w":4,"h":3,"initial":[1,0,0,0,0,0,0,0,0,0,0,0],"target":[1,1,0,1,1,0,1,1,0,1,1,0],"minimum":4,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":3},{"box":{"x":0,"y":0,"w":2,"h":1},"a":6},{"box":{"x":1,"y":0,"w":3,"h":2},"a":4}]},{"w":4,"h":3,"initial":[1,0,0,0,0,0,0,0,0,0,0,0],"target":[1,0,0,1,0,1,1,0,1,0,0,1],"minimum":4,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":2},{"box":{"x":0,"y":0,"w":1,"h":1},"a":5},{"box":{"x":0,"y":0,"w":3,"h":1},"a":8},{"box":{"x":1,"y":0,"w":2,"h":3},"a":2}]},{"w":4,"h":3,"initial":[1,0,0,0,0,0,0,0,0,0,0,0],"target":[1,1,1,1,0,0,1,0,0,0,1,0],"minimum":4,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":6},{"box":{"x":0,"y":0,"w":1,"h":1},"a":10},{"box":{"x":0,"y":0,"w":2,"h":1},"a":2}]},{"w":4,"h":3,"initial":[1,0,0,0,0,0,0,0,0,0,0,0],"target":[1,1,1,0,0,1,0,1,1,0,1,0],"minimum":4,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":8},{"box":{"x":0,"y":0,"w":1,"h":3},"a":2},{"box":{"x":0,"y":2,"w":3,"h":1},"a":5}]},{"w":4,"h":3,"initial":[1,0,0,0,0,0,0,0,0,0,0,0],"target":[1,0,0,1,1,1,1,1,0,1,1,0],"minimum":4,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":2},{"box":{"x":0,"y":0,"w":3,"h":1},"a":4},{"box":{"x":0,"y":0,"w":1,"h":2},"a":5},{"box":{"x":1,"y":0,"w":2,"h":3},"a":2}]},{"w":4,"h":3,"initial":[1,0,0,0,0,0,0,0,0,0,0,0],"target":[1,0,1,1,1,0,0,0,1,1,1,1],"minimum":5,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":4},{"box":{"x":0,"y":0,"w":2,"h":1},"a":2},{"box":{"x":0,"y":0,"w":4,"h":1},"a":8},{"box":{"x":1,"y":1,"w":1,"h":1},"a":1}]},{"w":4,"h":3,"initial":[1,0,0,0,0,0,0,0,0,0,0,0],"target":[0,1,1,0,1,1,1,1,0,1,1,0],"minimum":5,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":2},{"box":{"x":0,"y":0,"w":2,"h":1},"a":4},{"box":{"x":0,"y":0,"w":3,"h":2},"a":5},{"box":{"x":3,"y":0,"w":1,"h":1},"a":0}]},{"w":4,"h":3,"initial":[1,0,0,0,0,0,0,0,0,0,0,0],"target":[0,1,1,1,1,0,1,0,1,1,0,1],"minimum":5,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":3},{"box":{"x":0,"y":0,"w":4,"h":1},"a":8},{"box":{"x":0,"y":1,"w":1,"h":2},"a":0},{"box":{"x":0,"y":1,"w":1,"h":2},"a":2}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1],"minimum":4,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":2},{"box":{"x":0,"y":0,"w":3,"h":1},"a":5},{"box":{"x":1,"y":0,"w":3,"h":2},"a":8},{"box":{"x":1,"y":0,"w":2,"h":4},"a":2}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[1,0,0,0,1,1,0,0,1,1,1,0,1,1,1,1],"minimum":4,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":4},{"box":{"x":0,"y":0,"w":1,"h":2},"a":8},{"box":{"x":0,"y":0,"w":1,"h":3},"a":5},{"box":{"x":0,"y":0,"w":2,"h":2},"a":10}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[1,1,1,1,0,1,0,0,0,1,0,0,1,1,1,1],"minimum":5,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":5},{"box":{"x":0,"y":0,"w":1,"h":1},"a":9},{"box":{"x":0,"y":0,"w":2,"h":1},"a":2},{"box":{"x":0,"y":0,"w":4,"h":1},"a":12}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[0,1,1,0,1,1,1,1,1,1,1,1,0,1,1,0],"minimum":5,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":2,"h":1},"a":2},{"box":{"x":0,"y":0,"w":2,"h":1},"a":5},{"box":{"x":0,"y":0,"w":4,"h":2},"a":8},{"box":{"x":0,"y":1,"w":4,"h":2},"a":0}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[1,1,1,0,1,0,1,0,1,0,1,1,0,0,1,1],"minimum":5,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":2},{"box":{"x":0,"y":0,"w":2,"h":1},"a":5},{"box":{"x":1,"y":0,"w":2,"h":2},"a":10},{"box":{"x":2,"y":0,"w":2,"h":2},"a":4}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[1,1,0,1,0,0,1,1,1,0,1,0,1,1,0,0],"minimum":5,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":3},{"box":{"x":0,"y":0,"w":2,"h":1},"a":5},{"box":{"x":1,"y":0,"w":3,"h":2},"a":8},{"box":{"x":0,"y":1,"w":3,"h":1},"a":5}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[1,1,1,1,0,1,1,0,0,0,1,0,1,0,1,1],"minimum":5,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":12},{"box":{"x":0,"y":0,"w":2,"h":1},"a":5},{"box":{"x":1,"y":0,"w":2,"h":2},"a":10},{"box":{"x":0,"y":0,"w":2,"h":1},"a":2}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[1,0,0,1,1,1,1,0,0,1,0,1,1,1,0,1],"minimum":5,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":2,"h":1},"a":6},{"box":{"x":0,"y":0,"w":3,"h":2},"a":9},{"box":{"x":1,"y":0,"w":3,"h":3},"a":4},{"box":{"x":1,"y":1,"w":3,"h":3},"a":1}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[1,1,0,0,1,0,1,0,0,1,0,1,0,0,1,1],"minimum":5,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":4},{"box":{"x":0,"y":0,"w":1,"h":1},"a":6},{"box":{"x":0,"y":0,"w":2,"h":1},"a":9},{"box":{"x":1,"y":1,"w":2,"h":2},"a":10}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[1,1,1,1,1,0,1,0,0,1,0,1,1,1,0,1],"minimum":5,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":4},{"box":{"x":0,"y":0,"w":1,"h":2},"a":9},{"box":{"x":0,"y":0,"w":2,"h":4},"a":2},{"box":{"x":0,"y":0,"w":1,"h":1},"a":12}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[1,1,1,1,1,0,0,1,1,0,0,1,1,1,1,1],"minimum":6,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":2},{"box":{"x":0,"y":0,"w":1,"h":1},"a":4},{"box":{"x":0,"y":0,"w":1,"h":1},"a":8},{"box":{"x":0,"y":0,"w":3,"h":1},"a":12},{"box":{"x":0,"y":0,"w":1,"h":4},"a":3}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[0,1,0,1,1,1,1,1,0,1,1,0,1,0,0,0],"minimum":6,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":3},{"box":{"x":0,"y":0,"w":1,"h":1},"a":8},{"box":{"x":0,"y":0,"w":2,"h":3},"a":6},{"box":{"x":2,"y":0,"w":2,"h":4},"a":0},{"box":{"x":0,"y":1,"w":2,"h":2},"a":9}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[0,1,1,1,0,0,0,1,1,0,1,1,0,1,0,0],"minimum":6,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":3},{"box":{"x":0,"y":0,"w":1,"h":1},"a":13},{"box":{"x":0,"y":0,"w":2,"h":1},"a":6},{"box":{"x":1,"y":1,"w":3,"h":3},"a":0},{"box":{"x":1,"y":0,"w":2,"h":1},"a":10}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[0,1,1,1,0,0,1,1,1,1,0,0,1,0,1,0],"minimum":6,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":3},{"box":{"x":0,"y":0,"w":2,"h":1},"a":6},{"box":{"x":0,"y":0,"w":2,"h":1},"a":8},{"box":{"x":1,"y":0,"w":3,"h":1},"a":12},{"box":{"x":1,"y":1,"w":3,"h":1},"a":0}]},{"w":4,"h":4,"initial":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"target":[0,0,1,1,1,1,1,0,0,1,0,0,1,1,1,0],"minimum":6,"solution":[{"box":{"x":0,"y":0,"w":1,"h":1},"a":1},{"box":{"x":0,"y":0,"w":1,"h":1},"a":2},{"box":{"x":0,"y":0,"w":1,"h":1},"a":9},{"box":{"x":0,"y":0,"w":3,"h":1},"a":12},{"box":{"x":0,"y":2,"w":2,"h":2},"a":0},{"box":{"x":0,"y":0,"w":3,"h":2},"a":1}]}];
 
 const $=id=>document.getElementById(id);
 const STORAGE='copypaste-match.best.v1';
 let best={};try{best=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{}}catch{}
 let level=0, board=[], moves=0, history=[], mode='copy', selection=null, anchor=null, clip=null, destination=null, solved=false, gesture=null, message=null;
-const st=$('stage');puzzles.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`問題 ${i+1}　${p.title}`;st.append(o)});
+const st=$('stage');puzzles.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`問題 ${i+1}`;st.append(o)});
 const p=()=>puzzles[level];
-function mini(el,cells,w){el.className='mini-grid';el.style.setProperty('--cols',w);el.replaceChildren(...cells.map(v=>{const i=document.createElement('i');i.className=v?'black':'';return i}));}
+function tile(v){const img=document.createElement('img');img.className='tile';img.alt='';img.draggable=false;img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" width="10" height="10"><path fill="'+(v?'#111111':'#ffffff')+'" d="M0 0h10v10H0z"/></svg>');return img;}
+function mini(el,cells,w){el.className='mini-grid';el.style.setProperty('--cols',w);el.replaceChildren(...cells.map((v,j)=>{const i=document.createElement('i');i.className=(v?'black ':'')+(j%w===w-1?'last-col ':'')+(j>=cells.length-w?'last-row':'');i.append(tile(v));return i}));}
 function start(i){level=Math.max(0,Math.min(puzzles.length-1,i));const s=p();board=s.initial.slice();moves=0;history=[];mode='copy';selection=null;anchor=null;clip=null;destination=null;solved=false;message=null;gesture=null;st.value=level;$('win').close();render();}
 function snapshot(){return {board:board.slice(),moves,clip,selection,anchor,mode,destination}}
 function inBox(i,b){if(!b)return false;const x=i%p().w,y=Math.floor(i/p().w);return x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h}
@@ -556,10 +90,10 @@ function render(){const s=p(),el=$('board');mini($('target'),s.target,s.w);if(cl
  el.style.setProperty('--cols',s.w);el.style.setProperty('--rows',s.h);el.replaceChildren();
  const destBox=mode==='paste'&&clip&&destination!=null?{x:destination%s.w,y:Math.floor(destination/s.w),w:clip.w,h:clip.h}:null;
  board.forEach((v,i)=>{const cell=document.createElement('button');cell.type='button';cell.className='cell'+(v?' black':'')+(i%s.w===s.w-1?' last-col':'')+(Math.floor(i/s.w)===s.h-1?' last-row':'');
- cell.dataset.i=i;cell.setAttribute('aria-label',`${i%s.w+1}列 ${Math.floor(i/s.w)+1}行 ${v?'黒':'白'}`);
+ let shown=v;cell.dataset.i=i;cell.setAttribute('aria-label',`${i%s.w+1}列 ${Math.floor(i/s.w)+1}行 ${v?'黒':'白'}`);
  if(mode==='copy'&&inBox(i,selection))cell.classList.add('selected');
- if(destBox&&inBox(i,destBox)){const j=(Math.floor(i/s.w)-destBox.y)*clip.w+i%s.w-destBox.x;cell.classList.add('dest',clip.cells[j]?'preview-black':'preview-white');}
- cell.addEventListener('click',e=>{if(e.detail===0&&!solved){selectCell(i);render();}});el.append(cell);
+ if(destBox&&inBox(i,destBox)){const j=(Math.floor(i/s.w)-destBox.y)*clip.w+i%s.w-destBox.x;shown=clip.cells[j];cell.classList.add('dest',shown?'preview-black':'preview-white');}
+ cell.append(tile(shown));cell.addEventListener('click',e=>{if(e.detail===0&&!solved){selectCell(i);render();}});el.append(cell);
  });
  placeRect(el,mode==='copy'?selection:destBox,mode==='copy'?'selection':'destination');
  $('phase').textContent=solved?'完成':mode==='copy'?'① 範囲を選ぶ':'② 貼る場所を選ぶ';$('phase').classList.toggle('paste',mode==='paste');
@@ -589,5 +123,6 @@ $('undo').onclick=()=>{if(!history.length)return;$('win').close();const prev=his
 $('reset').onclick=()=>start(level);st.onchange=()=>start(+st.value);$('prev').onclick=()=>start(level-1);$('next').onclick=()=>start(level+1);
 $('help').onclick=()=>$('how').showModal();$('closeHow').onclick=()=>$('how').close();$('closeWin').onclick=()=>$('win').close();$('replay').onclick=()=>start(level);$('continue').onclick=()=>start(level===puzzles.length-1?0:level+1);
 start(0);
+
 </script>
 </body></html>
